@@ -27,8 +27,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Keep scheduled workflows alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow enable "build.yml"
+
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: ${{ secrets.REPO }}
           token: ${{ secrets.PAT }}
