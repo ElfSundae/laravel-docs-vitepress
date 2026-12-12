@@ -43,11 +43,12 @@ jobs:
           token: ${{ secrets.PAT }}
           lfs: true
 
-      - name: Setup Node
-        uses: actions/setup-node@v7
+      - name: Setup Node and pnpm
+        uses: pnpm/setup@v3
         with:
-          node-version-file: '.nvmrc'
-          cache: "pnpm"
+          runtime: "node"
+          cache: true
+          install: false
 
       - name: Build
         run: ./build.sh
